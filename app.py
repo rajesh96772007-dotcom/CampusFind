@@ -56,6 +56,7 @@ def init_db():
         con.execute('INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?)',
                     ('CampusFind Admin', admin_email, generate_password_hash(admin_password), 'admin'))
     con.commit(); con.close()
+    init_db()
 
 
 def current_user():
